@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Naitik 🎉</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #1e1e2f, #0f0f1a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    .gift-container {
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .gift-box {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(145deg, #ff4d6d, #ff758f);
+        position: relative;
+        border-radius: 10px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        transition: transform 0.5s;
+    }
+
+    .gift-box::before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 150px;
+        background: #ffd166;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .gift-lid {
+        width: 160px;
+        height: 40px;
+        background: #ff758f;
+        position: absolute;
+        top: -40px;
+        left: -5px;
+        border-radius: 10px 10px 0 0;
+        transition: transform 0.6s ease;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 2rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 1s ease;
+        line-height: 1.4;
+    }
+
+    .open .gift-lid {
+        transform: translateY(-80px) rotate(-10deg);
+    }
+
+    .open .message {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="gift-container" onclick="openGift()">
+    <div class="gift-box">
+        <div class="gift-lid"></div>
+    </div>
+
+    <div class="message">
+        🎉 Happy Birthday, <strong>Naitik</strong> 🎂<br>
+        Not everyone gets a friend like you.<br>
+        I’m grateful I did. 💛
+    </div>
+</div>
+
+<script>
+const container = document.querySelector('.gift-container');
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function openGift() {
+    if (container.classList.contains('open')) return;
+    container.classList.add('open');
+    createConfetti();
+    animate();
+}
+
+function createConfetti() {
+    for (let i = 0; i < 300; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 2 + 1,
+            color: `hsl(${Math.random() * 360},100%,60%)`
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        c.y += c.d;
+        if (c.y > canvas.height) c.y = -10;
+    });
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
